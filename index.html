@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Vantus Digitals</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0B1026;--navy2:#0d1330;--navy3:#111840;--navy4:#0a0e22;
+  --purple:#6D5AE6;--pl:#9d8ff0;--pd:#4a3ab5;
+  --amber:#FF9F1C;--al:#ffb84d;
+  --white:#fff;--gray:#9AA3B2;--gray2:#c4cad4;
+  --border:rgba(109,90,230,0.15);--border2:rgba(109,90,230,0.3);
+  --font:'Manrope',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--white);font-family:var(--font);overflow-x:hidden}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(11,16,38,0.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:0 2rem}
+.nav-inner{max-width:1140px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:68px}
+.nav-logo img{height:36px;width:auto}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--gray2);text-decoration:none;font-size:13px;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--white)}
+.nav-cta{background:var(--amber);color:var(--navy);border:none;padding:10px 22px;border-radius:7px;font-family:var(--font);font-size:13px;font-weight:700;cursor:pointer}
+
+/* ─── HERO ─── */
+.hero{background:var(--navy2);border-bottom:1px solid var(--border);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-120px;right:-80px;width:600px;height:600px;background:radial-gradient(circle,rgba(109,90,230,0.12) 0%,transparent 70%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-100px;left:10%;width:400px;height:400px;background:radial-gradient(circle,rgba(255,159,28,0.07) 0%,transparent 70%);pointer-events:none}
+.hero-inner{max-width:1140px;margin:0 auto;padding:96px 2rem 88px;display:grid;grid-template-columns:1.1fr 0.9fr;gap:72px;align-items:center;position:relative;z-index:1}
+
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,159,28,0.08);border:1px solid rgba(255,159,28,0.25);border-radius:100px;padding:6px 16px;font-size:11px;font-weight:700;color:var(--amber);letter-spacing:.8px;text-transform:uppercase;margin-bottom:22px}
+.dot-pulse{width:6px;height:6px;border-radius:50%;background:var(--amber);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+
+.hero h1{font-size:clamp(34px,4.2vw,56px);font-weight:800;line-height:1.07;letter-spacing:-2px;margin-bottom:20px}
+.hero h1 .line2{display:block;color:var(--amber)}
+.hero h1 .line3{display:block;color:var(--pl)}
+
+.hero-desc{font-size:16px;color:var(--gray2);line-height:1.8;margin-bottom:36px;max-width:500px}
+.hero-desc strong{color:var(--white)}
+
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:40px}
+.btn-primary{background:var(--amber);color:var(--navy);padding:14px 28px;border-radius:8px;font-family:var(--font);font-size:14px;font-weight:700;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.btn-primary:hover{background:var(--al)}
+.btn-outline{background:transparent;color:var(--white);padding:14px 26px;border-radius:8px;font-family:var(--font);font-size:14px;font-weight:600;border:1px solid rgba(255,255,255,0.15);cursor:pointer}
+.btn-outline:hover{border-color:var(--pl);color:var(--pl)}
+
+.pain-points{display:flex;flex-direction:column;gap:10px}
+.pain-item{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--gray2);line-height:1.5}
+.pain-icon{width:20px;height:20px;border-radius:50%;background:rgba(109,90,230,0.15);border:1px solid rgba(109,90,230,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+
+/* PHONE + STATS */
+.hero-right{display:flex;flex-direction:column;gap:20px}
+.phone-wrap{position:relative}
+.phone{width:230px;background:#111827;border-radius:26px;border:1.5px solid var(--border2);overflow:hidden;margin:0 auto;box-shadow:0 24px 64px rgba(0,0,0,0.5)}
+.phone-bar{background:#075E54;padding:10px 13px;display:flex;align-items:center;gap:9px}
+.ph-av{width:30px;height:30px;border-radius:50%;background:var(--amber);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--navy);flex-shrink:0}
+.ph-av-info strong{display:block;font-size:11px;font-weight:700;color:#fff}
+.ph-av-info span{font-size:9px;color:rgba(255,255,255,.7)}
+.phone-body{padding:10px;display:flex;flex-direction:column;gap:7px;min-height:240px;background:#0d1117}
+.m{max-width:82%;padding:7px 9px;border-radius:10px;font-size:10.5px;line-height:1.5}
+.m.b{background:#1e3a2f;color:#d4f0e0;border-bottom-left-radius:2px;align-self:flex-start}
+.m.u{background:#2a1f5e;color:#ddd8ff;border-bottom-right-radius:2px;align-self:flex-end}
+.mt{font-size:8.5px;opacity:.5;margin-top:2px;text-align:right}
+.typing{display:flex;align-items:center;gap:3px;padding:7px 9px;background:#1e3a2f;border-radius:10px;border-bottom-left-radius:2px;width:fit-content}
+.td{width:4px;height:4px;border-radius:50%;background:#52c47a;animation:bounce .9s infinite}
+.td:nth-child(2){animation-delay:.15s}.td:nth-child(3){animation-delay:.3s}
+@keyframes bounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-4px)}}
+.ph-inp{background:#111827;border-top:1px solid rgba(255,255,255,.06);padding:8px 10px;display:flex;align-items:center;gap:7px}
+.ph-inp span{flex:1;font-size:10px;color:rgba(255,255,255,.25);background:rgba(255,255,255,.04);padding:6px 9px;border-radius:18px}
+.ph-send{width:24px;height:24px;border-radius:50%;background:#075E54;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+.stat-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat-card{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:10px;padding:14px 14px}
+.stat-card .sv{font-size:22px;font-weight:800;color:var(--amber);letter-spacing:-0.5px;line-height:1;margin-bottom:4px}
+.stat-card .sl{font-size:11px;color:var(--gray);line-height:1.4}
+
+/* TRUST */
+.trust{background:var(--navy4);border-bottom:1px solid var(--border);padding:13px 2rem}
+.trust-inner{max-width:1140px;margin:0 auto;display:flex;align-items:center;gap:2rem;flex-wrap:wrap}
+.trust-label{font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--gray);white-space:nowrap}
+.trust-items{display:flex;gap:2rem;flex-wrap:wrap}
+.trust-item{font-size:11.5px;color:var(--gray2);font-weight:500;display:flex;align-items:center;gap:5px}
+.trust-item::before{content:'✓';color:var(--amber);font-weight:800;font-size:10px}
+
+/* SECTIONS */
+section{padding:88px 2rem}
+.si{max-width:1140px;margin:0 auto}
+.stag{font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--amber);margin-bottom:10px}
+h2{font-size:clamp(26px,3.5vw,40px);font-weight:800;letter-spacing:-1.2px;line-height:1.15;margin-bottom:12px;color:var(--white)}
+h2 em{color:var(--pl);font-style:normal}
+.sdesc{font-size:15px;color:var(--gray2);max-width:520px;line-height:1.8;margin-bottom:52px}
+.abar{height:3px;background:linear-gradient(90deg,var(--purple),var(--amber));width:52px;border-radius:2px;margin:12px 0 44px}
+
+/* WHO IT'S FOR */
+.wif-bg{background:var(--navy2)}
+.wif-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.wif-card{background:var(--navy);border:1px solid var(--border);border-radius:12px;padding:26px 22px;transition:border-color .2s,transform .2s}
+.wif-card:hover{border-color:var(--border2);transform:translateY(-2px)}
+.ci{width:42px;height:42px;border-radius:10px;background:rgba(109,90,230,0.1);border:1px solid rgba(109,90,230,0.2);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.wif-card h3{font-size:15px;font-weight:700;color:var(--white);margin-bottom:7px}
+.wif-card p{font-size:12.5px;color:var(--gray2);line-height:1.7}
+
+/* FEATURES — 3x2 */
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.feat-card{background:var(--navy2);padding:32px 28px;transition:background .2s;position:relative}
+.feat-card:hover{background:var(--navy3)}
+.fn{font-size:10px;font-weight:700;letter-spacing:.8px;color:var(--pl);opacity:.6;margin-bottom:14px}
+.fi{width:42px;height:42px;border-radius:10px;background:rgba(109,90,230,0.1);border:1px solid rgba(109,90,230,0.2);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.feat-card h3{font-size:15px;font-weight:700;color:var(--white);margin-bottom:8px;letter-spacing:-.3px}
+.feat-card p{font-size:13px;color:var(--gray2);line-height:1.75}
+
+/* SERVICES — 3x2 */
+.srv-bg{background:var(--navy3)}
+.srv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.srv-card{background:var(--navy);padding:30px 26px;transition:background .2s}
+.srv-card:hover{background:var(--navy2)}
+.sn{font-size:10px;font-weight:700;letter-spacing:.8px;color:var(--pl);opacity:.6;margin-bottom:12px}
+.si2{width:42px;height:42px;border-radius:10px;background:rgba(109,90,230,0.1);border:1px solid rgba(109,90,230,0.2);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.srv-card h3{font-size:15px;font-weight:700;color:var(--white);margin-bottom:7px;letter-spacing:-.3px}
+.srv-card p{font-size:13px;color:var(--gray2);line-height:1.7}
+.srvpill{display:inline-block;margin-top:14px;font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;background:rgba(109,90,230,0.1);color:var(--pl);padding:4px 10px;border-radius:4px;border:1px solid rgba(109,90,230,0.2)}
+
+/* STEPS */
+.steps{display:flex;flex-direction:column}
+.step{display:grid;grid-template-columns:64px 1fr;gap:0 16px;position:relative}
+.step:not(:last-child)::after{content:'';position:absolute;left:31px;top:64px;width:2px;bottom:0;background:var(--border)}
+.sbadge{width:64px;height:64px;border-radius:12px;background:var(--navy2);border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;position:relative;z-index:1}
+.sbadge span{font-size:9px;color:var(--pl);font-weight:700;letter-spacing:.5px}
+.sbadge strong{font-size:18px;font-weight:800;color:var(--amber)}
+.sbody{padding:8px 0 36px}
+.sbody h3{font-size:16px;font-weight:700;color:var(--white);margin-bottom:5px}
+.sbody p{font-size:13px;color:var(--gray2);line-height:1.75;max-width:460px}
+
+/* ABOUT */
+.ab-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.ab-body p{font-size:14px;color:var(--gray2);line-height:1.85;margin-bottom:16px}
+.ab-body p strong{color:var(--white)}
+.sub-link{display:inline-flex;align-items:center;gap:10px;margin-top:8px;background:rgba(109,90,230,0.07);border:1px solid rgba(109,90,230,0.22);border-radius:8px;padding:12px 16px;font-size:12px;color:var(--gray2);line-height:1.5}
+.sub-link strong{color:var(--white)}
+.disc-box{background:rgba(109,90,230,0.06);border:1px solid rgba(109,90,230,0.2);border-radius:10px;padding:18px 20px;margin-top:20px}
+.disc-box p{font-size:12px;color:var(--gray2);margin:0;line-height:1.75}
+.disc-box strong{color:var(--white)}
+.ltable{background:var(--navy2);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.lrow{display:flex;justify-content:space-between;align-items:center;padding:11px 16px;border-bottom:1px solid var(--border)}
+.lrow:last-child{border-bottom:none}
+.lk{font-size:12px;color:var(--gray)}
+.lv{font-size:12px;color:var(--white);font-weight:600;text-align:right}
+
+/* CTA */
+.cta-wrap{background:var(--navy2);border-top:1px solid var(--border);padding:88px 2rem}
+.cta-inner{max-width:660px;margin:0 auto;text-align:center}
+.cta-inner h2{margin-bottom:14px}
+.cta-inner p{color:var(--gray2);font-size:16px;margin-bottom:36px;line-height:1.8}
+.cta-contacts{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-top:20px}
+.cta-contacts a{font-size:12px;color:var(--pl);text-decoration:none;font-weight:600}
+.cta-contacts a:hover{color:var(--amber)}
+
+/* FOOTER */
+footer{background:var(--navy4);border-top:1px solid var(--border);padding:52px 2rem 26px}
+.fi2{max-width:1140px;margin:0 auto}
+.ft{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:44px;margin-bottom:36px}
+.fb-logo img{height:32px;width:auto}
+.fb-brand p{font-size:12px;color:var(--gray2);margin-top:12px;line-height:1.75;max-width:260px}
+.fb-sub{margin-top:12px;font-size:10px;color:rgba(255,159,28,.6);font-weight:600;letter-spacing:.4px;line-height:1.7}
+.fc h4{font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--gray);margin-bottom:14px}
+.fc ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.fc a{color:var(--gray2);text-decoration:none;font-size:12px;transition:color .2s}
+.fc a:hover{color:var(--amber)}
+.fbot{border-top:1px solid var(--border);padding-top:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.fbot p,.fbot span,.fbot a{font-size:11px;color:var(--gray);text-decoration:none}
+.fbot a:hover{color:var(--amber)}
+.flinks{display:flex;gap:14px}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <img src="images/logo.png" alt="Vantus Web &amp; Digital Solutions"/>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#product">WhatsApp Sales Rep</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Book a Demo</button>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<div class="hero" id="product">
+  <div class="hero-inner">
+    <div>
+      <div class="badge"><span class="dot-pulse"></span>Featured Product &bull; For Coaches</div>
+      <h1>
+        You're getting traffic.<br/>
+        <span class="line2">You're losing leads.</span>
+        <span class="line3">We fix that.</span>
+      </h1>
+      <p class="hero-desc">
+        Your <strong>custom WhatsApp Sales Rep</strong> — trained on sales psychology and your
+        industry — instantly engages every lead, qualifies them, and books calls on your behalf.
+        Built specifically for your business. Active 24/7.
+      </p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Book a Free Demo
+        </button>
+        <button class="btn-outline" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">See How It Works →</button>
+      </div>
+      <div class="pain-points">
+        <div class="pain-item">
+          <div class="pain-icon">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#9d8ff0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <span>Responds to every lead in seconds — even at 2am on a Sunday</span>
+        </div>
+        <div class="pain-item">
+          <div class="pain-icon">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#9d8ff0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <span>Trained on your offer, your audience, and proven sales frameworks</span>
+        </div>
+        <div class="pain-item">
+          <div class="pain-icon">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#9d8ff0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <span>Custom-built for your business — not a generic chatbot template</span>
+        </div>
+        <div class="pain-item">
+          <div class="pain-icon">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#9d8ff0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <span>Handles volume spikes — 10 leads or 1,000, every one gets a response</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="phone-wrap">
+        <div class="phone">
+          <div class="phone-bar">
+            <div class="ph-av">V</div>
+            <div class="ph-av-info">
+              <strong>Vantus Sales Rep</strong>
+              <span>&#9679; Online now</span>
+            </div>
+          </div>
+          <div class="phone-body">
+            <div class="m b">Hi! I saw you're interested in the 90-day coaching programme. What's the #1 challenge you're trying to solve right now?<div class="mt">2:14 AM</div></div>
+            <div class="m u">I get loads of enquiries but struggle to follow up fast enough<div class="mt">2:15 AM</div></div>
+            <div class="m b">That's exactly what we built this for. Are you currently using any CRM or just managing leads manually?<div class="mt">2:15 AM</div></div>
+            <div class="m u">Mostly manually — WhatsApp and a spreadsheet<div class="mt">2:16 AM</div></div>
+            <div class="m b">Got it. Based on what you've told me, I'd love to show you how coaches like you are closing 3x more with zero extra effort. Can I book you a quick 20-min demo?<div class="mt">2:16 AM</div></div>
+            <div class="typing"><div class="td"></div><div class="td"></div><div class="td"></div></div>
+          </div>
+          <div class="ph-inp">
+            <span>Type a message...</span>
+            <div class="ph-send">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-card"><div class="sv">24/7</div><div class="sl">Always active,<br/>never misses a lead</div></div>
+        <div class="stat-card"><div class="sv">100%</div><div class="sl">Custom-built<br/>for your business</div></div>
+        <div class="stat-card"><div class="sv">&lt;5s</div><div class="sl">Response time<br/>to every enquiry</div></div>
+        <div class="stat-card"><div class="sv">Sales<br/><span style="font-size:12px;font-weight:600">trained</span></div><div class="sl">Industry best<br/>practices built-in</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TRUST -->
+<div class="trust">
+  <div class="trust-inner">
+    <span class="trust-label">Infrastructure</span>
+    <div class="trust-items">
+      <span class="trust-item">WhatsApp Business Cloud API</span>
+      <span class="trust-item">Official API Channel</span>
+      <span class="trust-item">Custom-trained per client</span>
+      <span class="trust-item">RC: VC Integrated Ventures Ltd</span>
+      <span class="trust-item">vantusdigital.me</span>
+    </div>
+  </div>
+</div>
+
+<!-- WHO IT'S FOR -->
+<section class="wif-bg">
+  <div class="si">
+    <div class="stag">Who it's for</div>
+    <h2>You're getting traffic.<br/><em>Your leads aren't converting.</em></h2>
+    <div class="abar"></div>
+    <div class="wif-grid">
+      <div class="wif-card">
+        <div class="ci"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9d8ff0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a5 5 0 1 0 0 10A5 5 0 0 0 12 2z"/><path d="M12 14c-5.33 0-8 2.67-8 4v2h16v-2c0-1.33-2.67-4-8-4z"/></svg></div>
+        <h3>Life &amp; Business Coaches</h3>
+        <p>Ads are running. DMs are piling up. But you can't respond fast enough and warm leads go cold. Your Sales Rep handles every thread instantly.</p>
+      </div>
+      <div class="wif-card">
+        <div class="ci"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9d8ff0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></div>
+        <h3>Fitness &amp; Wellness Coaches</h3>
+        <p>You're fully booked with clients but leads asking about pricing and programmes get ignored. Your rep qualifies and books them while you coach.</p>
+      </div>
+      <div class="wif-card">
+        <div class="ci"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9d8ff0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+        <h3>Course Creators</h3>
+        <p>Your funnel brings traffic but cold leads don't buy on the first touch. Your rep nurtures them over WhatsApp until they're ready to convert.</p>
+      </div>
+      <div class="wif-card">
+        <div class="ci"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9d8ff0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+        <h3>Service Businesses at Scale</h3>
+        <p>High lead volume from multiple ad channels and no system to triage them. Your rep sorts, qualifies, and routes every lead to the right outcome.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES 3x2 -->
+<section id="features">
+  <div class="si">
+    <div class="stag">Features</div>
+    <h2>What your custom<br/><em>Sales Rep</em> does for you</h2>
+    <p class="sdesc">Not a template. Not a generic bot. A custom-built, sales-trained WhatsApp agent built around your specific business, offer, and audience.</p>
+    <div class="feat-grid">
+      <div class="feat-card">
+        <div class="fn">FEATURE 01</div>
+        <div class="fi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9d8ff0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+        <h3>Instant Lead Response</h3>
+        <p>Every enquiry gets a reply within seconds. No lead goes cold while you're busy, asleep, or on a call with another client.</p>
+      </div>
+      <div class="feat-card">
+        <div class="fn">FEATURE 02</div>
+        <div class="fi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9d8ff0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+        <h3>Smart Qualification</h3>
+        <p>Asks the right questions to understand intent, budget, and fit. Only serious, ready-to-buy prospects reach your calendar.</p>
+      </div>
+      <div class="feat-card">
+        <div class="fn">FEATURE 03</div>
+        <div class="fi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9d8ff0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+        <h3>Auto Call Booking</h3>
+        <p>Sends your booking link at exactly the right moment in the conversation and confirms the appointment automatically.</p>
+      </div>
+      <div class="feat-card">
+        <div class="fn">FEATURE 04</div>
+        <div class="fi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9d8ff0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></div>
+        <h3>Follow-Up Sequences</h3>
+        <p>Re-engages leads who went quiet with timed, personalised messages — recovering revenue you would have left on the table.</p>
+      </div>
+      <div class="feat-card">
+        <div class="fn">FEATURE 05</div>
+        <div class="fi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9d8ff0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+        <h3>Sales-Trained Conversations</h3>
+        <p>Trained on proven sales frameworks and your industry's best practices — not just answering FAQs, but actively moving leads toward a yes.</p>
+      </div>
+      <div class="feat-card">
+        <div class="fn">FEATURE 06</div>
+        <div class="fi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9d8ff0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <h3>Human Handoff</h3>
+        <p>When a lead is fully qualified and ready, it hands off to you with a complete conversation summary — so you close, not catch up.</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:48px">
+      <button class="btn-primary" style="font-size:15px;padding:15px 34px;margin:0 auto" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Book Your Free Demo
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES 3x2 -->
+<section class="srv-bg" id="services">
+  <div class="si">
+    <div class="stag">All Services</div>
+    <h2>The complete <em>digital growth</em> stack</h2>
+    <p class="sdesc">Beyond the WhatsApp Sales Rep — every system your business needs to grow online, built and managed by Vantus Digitals.</p>
+    <div class="srv-grid">
+      <div class="srv-card">
+        <div class="sn">SERVICE 01</div>
+        <div class="si2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9d8ff0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+        <h3>High-Converting Websites</h3>
+        <p>Designed to turn visitors into leads — with clear messaging, fast load times, and conversion-optimised structure.</p>
+        <span class="srvpill">Web Design</span>
+      </div>
+      <div class="srv-card">
+        <div class="sn">SERVICE 02</div>
+        <div class="si2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9d8ff0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+        <h3>Sales Funnels &amp; Landing Pages</h3>
+        <p>End-to-end funnel systems from traffic source to closed sale — built to maximise conversion at every stage.</p>
+        <span class="srvpill">Funnels</span>
+      </div>
+      <div class="srv-card">
+        <div class="sn">SERVICE 03</div>
+        <div class="si2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9d8ff0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+        <h3>AI &amp; CRM Automation</h3>
+        <p>Lead scoring, nurture sequences, and CRM integrations that keep your pipeline moving without manual effort.</p>
+        <span class="srvpill">Automation</span>
+      </div>
+      <div class="srv-card">
+        <div class="sn">SERVICE 04</div>
+        <div class="si2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9d8ff0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+        <h3>Growth Systems &amp; Optimisation</h3>
+        <p>A/B testing, conversion rate optimisation, and traffic strategies that compound results over time.</p>
+        <span class="srvpill">Growth</span>
+      </div>
+      <div class="srv-card">
+        <div class="sn">SERVICE 05</div>
+        <div class="si2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9d8ff0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <h3>WhatsApp Cloud API Setup</h3>
+        <p>Full WABA provisioning, webhook configuration, message template approval, and phone number registration.</p>
+        <span class="srvpill">WhatsApp API</span>
+      </div>
+      <div class="srv-card">
+        <div class="sn">SERVICE 06</div>
+        <div class="si2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9d8ff0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg></div>
+        <h3>Tech Consulting &amp; Integration</h3>
+        <p>Platform selection, third-party API connections, and digital infrastructure strategy for growing businesses.</p>
+        <span class="srvpill">Consulting</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section>
+  <div class="si">
+    <div class="stag">Process</div>
+    <h2>From demo to <em>live in days</em></h2>
+    <p class="sdesc">A straightforward path from your first call to a live, converting WhatsApp Sales Rep.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="sbadge"><span>STEP</span><strong>01</strong></div>
+        <div class="sbody"><h3>Book Your Free Demo</h3><p>We walk you through a live demo and map the exact conversation flow, qualification logic, and booking sequence for your specific business and offer.</p></div>
+      </div>
+      <div class="step">
+        <div class="sbadge"><span>STEP</span><strong>02</strong></div>
+        <div class="sbody"><h3>Custom Build &amp; Training</h3><p>We design your qualification questions, train the agent on your sales approach and industry knowledge, and configure every message flow to match your brand voice.</p></div>
+      </div>
+      <div class="step">
+        <div class="sbadge"><span>STEP</span><strong>03</strong></div>
+        <div class="sbody"><h3>Connect &amp; Test</h3><p>We integrate your Sales Rep with your WhatsApp number, CRM, and booking system — then run full end-to-end testing before anything goes live.</p></div>
+      </div>
+      <div class="step">
+        <div class="sbadge"><span>STEP</span><strong>04</strong></div>
+        <div class="sbody"><h3>Go Live &amp; Scale</h3><p>Your Sales Rep goes live. We monitor performance, refine conversations based on real data, and scale flows as your lead volume grows.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section style="background:var(--navy2)" id="about">
+  <div class="si">
+    <div class="stag">About</div>
+    <div class="ab-grid">
+      <div class="ab-body">
+        <h2>Who is behind<br/><em>Vantus Digitals</em></h2>
+        <div class="abar"></div>
+        <p>Vantus Digitals is a digital services brand specialising in WhatsApp automation, web design, and sales systems for growing businesses across West Africa.</p>
+        <p>We are a subsidiary of <strong>VC Integrated Ventures Limited</strong> (RC No. on file), a company registered under the Corporate Affairs Commission of Nigeria. Our digital operations run under the Vantus Digitals brand at vantusdigital.me.</p>
+        <div class="sub-link">
+          <div>
+            <div style="font-size:10px;color:var(--gray);margin-bottom:2px;text-transform:uppercase;letter-spacing:.6px;font-weight:700">Subsidiary relationship</div>
+            <strong>Vantus Digitals</strong> <span style="color:var(--gray)"> is the digital brand of </span> <strong>VC Integrated Ventures Limited</strong>
+          </div>
+          <span style="color:var(--pl)">&#8594;</span>
+        </div>
+        <div class="disc-box">
+          <p><strong>Disclaimer:</strong> Vantus Digitals is an independent technology company. We are not affiliated with, endorsed by, or officially partnered with Meta Platforms, Inc., WhatsApp LLC, or any of their subsidiaries. WhatsApp&reg; is a registered trademark of WhatsApp LLC. Our services involve use of third-party APIs in accordance with their published developer terms.</p>
+        </div>
+      </div>
+      <div>
+        <div class="ltable">
+          <div class="lrow"><span class="lk">Trading name</span><span class="lv">Vantus Digitals</span></div>
+          <div class="lrow"><span class="lk">Parent company</span><span class="lv">VC Integrated Ventures Ltd</span></div>
+          <div class="lrow"><span class="lk">RC Number</span><span class="lv">Available on request</span></div>
+          <div class="lrow"><span class="lk">Domain</span><span class="lv">vantusdigital.me</span></div>
+          <div class="lrow"><span class="lk">Phone</span><span class="lv">+2348117663143</span></div>
+          <div class="lrow"><span class="lk">Email</span><span class="lv">hello@vantusdigital.me</span></div>
+          <div class="lrow"><span class="lk">Coverage</span><span class="lv">Nigeria &amp; West Africa</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-wrap" id="contact">
+  <div class="cta-inner">
+    <div class="stag" style="text-align:center">Ready to stop losing leads?</div>
+    <h2>See your custom <em>Sales Rep</em><br/>live — free demo</h2>
+    <p>Book a free 30-minute demo. We'll show you exactly how a custom WhatsApp Sales Rep works for your specific business and audience — no commitment required.</p>
+    <button class="btn-primary" style="font-size:15px;padding:16px 36px;margin:0 auto" onclick="window.location.href='mailto:hello@vantusdigital.me?subject=Demo Request — WhatsApp Sales Rep'">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Book Your Free Demo Now
+    </button>
+    <div class="cta-contacts">
+      <a href="tel:+2348117663143">+2348117663143</a>
+      <a href="mailto:hello@vantusdigital.me">hello@vantusdigital.me</a>
+      <a href="https://vantusdigital.me">vantusdigital.me</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fi2">
+    <div class="ft">
+      <div class="fb-brand">
+        <div class="fb-logo"><img src="images/logo.png" alt="Vantus Digitals"/></div>
+        <p>Systems that grow businesses. WhatsApp automation, websites, funnels, and growth systems for coaches and businesses across West Africa.</p>
+        <div class="fb-sub">Vantus Digitals is a brand of VC Integrated Ventures Limited<br/>RC No. on file &bull; Registered in the Federal Republic of Nigeria</div>
+      </div>
+      <div class="fc">
+        <h4>Products &amp; Services</h4>
+        <ul>
+          <li><a href="#product">WhatsApp Sales Rep</a></li>
+          <li><a href="#services">High-Converting Websites</a></li>
+          <li><a href="#services">Sales Funnels</a></li>
+          <li><a href="#services">AI &amp; CRM Automation</a></li>
+          <li><a href="#services">WhatsApp Cloud API</a></li>
+        </ul>
+      </div>
+      <div class="fc">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">About Vantus Digitals</a></li>
+          <li><a href="#contact">Book a Demo</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms &amp; Conditions</a></li>
+          <li><a href="mailto:hello@vantusdigital.me">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbot">
+      <p>&copy; 2025 Vantus Digitals &mdash; A brand of VC Integrated Ventures Limited. All rights reserved.</p>
+      <div class="flinks">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
